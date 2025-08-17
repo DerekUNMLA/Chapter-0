@@ -1,0 +1,655 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="utf-8">
+  <title>BIOL 1140 – Syllabus Interactive Tutorial (Martinez • Fall 2025)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root{
+      --bg:#0d1226;
+      --panel:#141a32;
+      --ink:#eaf0ff;
+      --muted:#a9b9ff;
+      --accent:#6be675;
+      --accent2:#6bd1e6;
+      --warn:#ffb84d;
+      --bad:#ff6e6e;
+      --ok:#66ffcc;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;
+      background:
+        radial-gradient(900px 600px at 110% -10%, #20306a 0%, rgba(32,48,106,0) 60%),
+        radial-gradient(900px 600px at -10% 120%, #263e56 0%, rgba(38,62,86,0) 60%),
+        var(--bg);
+      color:var(--ink);
+    }
+    .wrap{max-width:1100px; margin:0 auto; padding:24px 28px}
+    header{position:sticky; top:0; background:rgba(10,14,28,.7); backdrop-filter:blur(6px); border-bottom:1px solid rgba(255,255,255,.1); z-index:2}
+    .nav{display:flex; align-items:center; gap:14px; padding:12px 28px}
+    .logo{width:42px; height:42px; border-radius:10px; display:grid; place-items:center;
+      background:conic-gradient(from 200deg, #6be675, #6bd1e6, #a9b9ff, #6be675); color:#07190f; font-weight:900}
+    .brand{font-weight:900}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:var(--muted); background:rgba(255,255,255,.05); font-size:.85rem}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:18px; box-shadow:0 10px 40px rgba(0,0,0,.35)}
+    h1{margin:.2em 0 .2em; font-size:1.7rem}
+    h2{margin:.2em 0 .4em; color:var(--muted); font-size:1.25rem}
+    h3{margin:.6em 0 .3em}
+    p{margin:.35em 0}
+    ul{margin:.4em 0 .6em 1.2em}
+    li{margin:.25em 0}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    button{appearance:none; border:none; cursor:pointer; border-radius:12px; padding:10px 14px; font-weight:800; color:#062012;
+      background:linear-gradient(180deg, #79f08a, #35c381); box-shadow:0 6px 18px rgba(121,240,138,.25)}
+    button.secondary{background:linear-gradient(180deg, #6bd1e6, #3aa8c8); color:#07222b}
+    button.ghost{background:transparent; color:var(--muted); border:1px solid rgba(255,255,255,.15); box-shadow:none}
+    .screen{display:none}
+    .screen.active{display:block}
+    .menu{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+    .menu button{background:rgba(255,255,255,.05); color:var(--ink); border:1px solid rgba(255,255,255,.12); font-weight:700}
+    .menu button.active{background:linear-gradient(180deg, #6be675, #35c381); color:#072013; border-color:transparent}
+    .slides .slide{display:none; animation:.35s fade ease}
+    .slides .slide.active{display:block}
+    @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)}}
+    .q{margin:.8rem 0; padding:.6rem .6rem .2rem; border-radius:12px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08)}
+    .q h4{margin:0 0 .4rem}
+    .choices{display:grid; gap:6px}
+    .choice{display:flex; align-items:flex-start; gap:10px; padding:10px; border-radius:10px; border:1px solid rgba(255,255,255,.08); background:rgba(255,255,255,.02)}
+    .feedback{display:none; font-weight:800; margin:.4rem 0 .1rem}
+    .ok{color:var(--ok)}
+    .no{color:var(--bad)}
+    .pager{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:10px}
+    .page-info{color:var(--muted); font-weight:800}
+    .panel{background:var(--panel); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:12px}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .callout{border-left:4px solid var(--accent2); background:rgba(107,209,230,.1); padding:10px 12px; border-radius:10px; margin:.6em 0}
+    .warn{border-left-color:var(--warn); background:rgba(255,184,77,.1)}
+    .progress{display:flex; align-items:center; gap:10px; min-width:200px; margin-left:auto}
+    .bar{position:relative; height:8px; flex:1; background:rgba(255,255,255,.1); border-radius:999px; overflow:hidden}
+    .bar i{position:absolute; inset:0 auto 0 0; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent2))}
+    .pct{color:var(--muted); font-weight:800; font-variant-numeric:tabular-nums}
+    footer{color:var(--muted); text-align:center; padding:28px 0 60px}
+    .kbd{border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.08); border-bottom-width:3px; padding:2px 6px; border-radius:6px; font-weight:700; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">B</div>
+      <div class="brand">
+        BIOL 1140 – Biology for Health Sciences
+        <div class="pill">Martinez • Fall 2025 • CRN 74366 • Room 306</div>
+      </div>
+      <div class="progress" aria-label="Progress through tutorial">
+        <div class="bar" aria-hidden="true"><i id="progressFill"></i></div>
+        <div class="pct" id="progressPct">0%</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="welcome" class="screen active">
+      <section class="card">
+        <h1>Welcome to the Syllabus Tour 🎓</h1>
+        <p>Get to know BIOL 1140 in minutes. Work through short pages, answer quick checks, and finish with a 10‑question practice quiz.</p>
+        <div class="panel">
+          <h2>What you’ll learn here</h2>
+          <ul>
+            <li>Student Learning Outcomes (SLOs) and course goals</li>
+            <li>Materials and tech (Connect, Canvas, textbook)</li>
+            <li>Grading, deadlines, and late policies</li>
+            <li>Communication norms and response times</li>
+            <li>Accommodations, Title IX, and key supports</li>
+            <li>Schedule highlights and exam structure</li>
+          </ul>
+          <div class="callout"><strong>Tip:</strong> Weekly announcements arrive on Fridays—check Canvas and email.</div>
+        </div>
+        <div class="cta">
+          <button id="start">Start Tutorial</button>
+          <button class="secondary" id="resume" style="display:none">Resume</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="tutorial" class="screen">
+      <section class="card">
+        <h2>Pick a page</h2>
+        <div class="menu" id="menu"></div>
+        <div class="pager" style="margin-top:0">
+          <button id="backHome" class="ghost">← Back</button>
+          <span class="pill">Short and sweet. Use ← → keys or Next.</span>
+          <button id="goFirst" class="secondary">Go to Page 1 →</button>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:14px">
+        <div class="slides" id="slides"></div>
+        <div class="pager">
+          <button id="prev" class="ghost" disabled="">← Back</button>
+          <div class="page-info" id="pageInfo">Page 1 of —</div>
+          <button id="next">Next →</button>
+        </div>
+      </section>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <section class="card">
+        <h2>Practice Quiz (10 questions)</h2>
+        <p>Score is shown instantly. You can retry.</p>
+        <div id="quiz"></div>
+        <div class="cta">
+          <button id="submitQuiz">Submit Quiz</button>
+          <button id="retryQuiz" class="ghost" style="display:none">Retry</button>
+          <span id="quizScore" class="pill" style="display:none"></span>
+        </div>
+        <div id="quizMsg" class="callout" style="display:none"></div>
+        <div class="cta" style="margin-top:10px">
+          <button id="review" class="secondary">Review Pages</button>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <p>Keyboard: <span class="kbd">←</span> <span class="kbd">→</span> to navigate. Progress saves in this browser.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Declare QUICKKEY first
+    const QUICKKEY = {}; // name -> correct index for quick checks
+
+    // Helper for quick checks
+    function quickCheck(name, options, correctIndex){
+      QUICKKEY[name] = correctIndex;
+      let html = '<div class="q"><h4>Quick check</h4><div class="choices">';
+      options.forEach((opt, idx)=>{
+        html += '<label class="choice"><input type="radio" name="'+name+'" value="'+idx+'"> <span>'+opt+'</span></label>';
+      });
+      html += '</div><div class="feedback" data-for="'+name+'"></div></div>';
+      return html;
+    }
+
+    // Pages
+    const PAGES = [
+      {
+        title: "Course Snapshot",
+        html:
+          '<h3>BIOL1140.301 — Biology for Health Sciences</h3>'+
+          '<ul>'+
+            '<li>Format: Face‑to‑Face • MW 10:00–11:15 • Room 306 (Computer Labs)</li>'+
+            '<li>Instructor: Derek Martinez • derekmartinez@unm.edu • 505.662.5919 x355</li>'+
+            '<li>Credits: 3 • Two 75‑min sessions/week • Expect ~6 hrs/week outside class</li>'+
+            '<li>Canvas hosts announcements, assignments, and updates (check Fridays!)</li>'+
+          '</ul>'+
+          '<div class="callout">Quote: “Science is not everything, but science is very beautiful.” — J. Robert Oppenheimer</div>'+
+          quickCheck("q0", [
+            "Class meets online asynchronously",
+            "Class meets MW 10:00–11:15 in Room 306"
+          ], 1)
+      },
+      {
+        title: "Student Learning Outcomes",
+        html:
+          '<h3>What you’ll be able to do</h3>'+
+          '<ul>'+
+            '<li>Explain core ideas: organization of life, evolution, selection/adaptation, scientific method</li>'+
+            '<li>Explain the role of science and critical thinking in society</li>'+
+            '<li>Apply basic chemistry to cells; describe eukaryotic vs prokaryotic cells</li>'+
+            '<li>Describe cellular metabolism</li>'+
+            '<li>DNA structure/replication, mutation/repair, gene expression and regulation</li>'+
+            '<li>Sexual reproduction, genetic diversity, inheritance; mitosis vs meiosis; human genetic disorders</li>'+
+            '<li>Homeostasis; identify major tissues, organs, organ systems and their function</li>'+
+          '</ul>'+
+          quickCheck("q1", [
+            "SLOs include explaining homeostasis and organ systems",
+            "SLOs ignore genetics and gene expression"
+          ], 0)
+      },
+      {
+        title: "Course Goals & Essential Skills",
+        html:
+          '<h3>Goals</h3>'+
+          '<p>Build scientific literacy, critical thinking, and inquiry through cell biology, metabolism, genetics, and gene expression. Prepare for allied health studies and strengthen communication, ethical reasoning, and quantitative reasoning.</p>'+
+          '<h3>Essential Skills (Gen Ed)</h3>'+
+          '<ul>'+
+            '<li><strong>Critical Thinking</strong>: Use data/models, evaluate credibility/bias, form reasoned conclusions.</li>'+
+            '<li><strong>Personal & Social Responsibility</strong>: Ethics, teamwork, collaboration.</li>'+
+            '<li><strong>Quantitative Reasoning</strong>: Express, interpret, and apply quantitative information.</li>'+
+          '</ul>'+
+          quickCheck("q2", [
+            "Essential skills include critical thinking, teamwork, and quantitative reasoning",
+            "Essential skills are optional extras not assessed"
+          ], 0)
+      },
+      {
+        title: "Materials & Technology",
+        html:
+          '<h3>Required</h3>'+
+          '<ul>'+
+            '<li><strong>Connect Access</strong>: Biology: The Essentials (Hoefnagels, 4e) – eBook, homework, study tools.</li>'+
+            '<li><strong>Textbook for Lab</strong>: Print copy required if enrolled in BIOL 1140L.301 (no digital copies in lab).</li>'+
+            '<li><strong>Tech</strong>: Reliable computer/internet, PowerPoint, Word, PDF access, speakers, Flash Player.</li>'+
+            '<li><strong>Canvas</strong>: http://canvas.unm.edu for all course resources and updates.</li>'+
+          '</ul>'+
+          '<div class="callout">Tip: Use the free ReadAnywhere app for offline eBook; Connect access works for lecture and lab.</div>'+
+          quickCheck("q3", [
+            "A printed textbook copy is required in the lab section",
+            "Only a digital textbook is allowed during lab"
+          ], 0)
+      },
+      {
+        title: "Office Hours & Communication",
+        html:
+          '<h3>Drop‑In Hours</h3>'+
+          '<ul>'+
+            '<li>Office: Building 3, Room 305</li>'+
+            '<li>Mon & Wed: 11:20am–1:20pm (in person)</li>'+
+            '<li>Fri: 8–10am on Zoom or by appointment (link provided in syllabus)</li>'+
+          '</ul>'+
+          '<h3>How to Reach the Instructor</h3>'+
+          '<ul>'+
+            '<li><strong>Email</strong>: derekmartinez@unm.edu (preferred; skip Canvas inbox)</li>'+
+            '<li>Response time: within 24 hrs (weekdays) and 48 hrs (weekends)</li>'+
+            '<li>Use a clear subject with “BIOL 1140”; keep messages concise and professional</li>'+
+          '</ul>'+
+          quickCheck("q4", [
+            "Use Canvas inbox for fastest replies",
+            "Email derekmartinez@unm.edu and expect a 24–48 hr response"
+          ], 1)
+      },
+      {
+        title: "Attendance & Participation",
+        html:
+          '<h3>Attendance</h3>'+
+          '<ul>'+
+            '<li>Sign the attendance sheet each class.</li>'+
+            '<li>Weekly attendance credit: submit your own class notes (due Wed 11:59 PM).</li>'+
+            '<li>Photos of handwritten notes are okay; photos of slides/smartboard alone are not.</li>'+
+          '</ul>'+
+          '<div class="callout warn">If weather is unsafe where you are, communicate with the instructor—don’t risk your safety.</div>'+
+          quickCheck("q5", [
+            "Notes are due each Wednesday by 11:59 PM for weekly attendance credit",
+            "Photos of the smartboard alone count as acceptable notes"
+          ], 0)
+      },
+      {
+        title: "Grading Structure",
+        html:
+          '<h3>Point Breakdown (Total 1000)</h3>'+
+          '<ul>'+
+            '<li>Getting Started Module (1×5) = 5</li>'+
+            '<li>Quizzes (11 of 12 ×5) = 55 (lowest dropped)</li>'+
+            '<li>Notes (12 of 13 ×5) = 60</li>'+
+            '<li>SmartBook (13 of 14 ×10) = 130 (lowest dropped)</li>'+
+            '<li>Discussion Board (10 ×15) = 150</li>'+
+            '<li>Exams (3 of 4 ×100) = 300</li>'+
+            '<li>Cumulative Final = 300</li>'+
+          '</ul>'+
+          '<p>Late policy for Getting Started, Quizzes, SmartBook, and Discussions: 50% penalty up to 7 days late (without prior approval/valid excuse).</p>'+
+          quickCheck("q6", [
+            "Lowest quiz score is dropped; late work can be accepted up to 7 days with 50% penalty (without approval)",
+            "All quiz scores count and late work is never accepted"
+          ], 0)
+      },
+      {
+        title: "Exams & Final",
+        html:
+          '<h3>Exams</h3>'+
+          '<ul>'+
+            '<li>Four exams; highest three scores count (each 100 pts; 30% total).</li>'+
+            '<li>In‑class, single period; closed book. Alternative arrangements only with approved accommodations.</li>'+
+          '</ul>'+
+          '<h3>Cumulative Final</h3>'+
+          '<ul>'+
+            '<li>Worth 300 pts (30% of total grade).</li>'+
+            '<li>Face‑to‑face during finals week; 2 hours; study guide on Canvas.</li>'+
+          '</ul>'+
+          quickCheck("q7", [
+            "Exams are open book and remote",
+            "Exams are closed book, in class; final is cumulative and in person"
+          ], 1)
+      },
+      {
+        title: "Academic Integrity & Policies",
+        html:
+          '<h3>Responsible Learning & Academic Honesty</h3>'+
+          '<p>Do your own work. Document any external resource used (including AI, websites, friends). Academic dishonesty can lead to disciplinary action.</p>'+
+          '<h3>Accommodations & Title IX</h3>'+
+          '<ul>'+
+            '<li>Accessibility Resource Center: arcsrvs@unm.edu • https://arc.unm.edu</li>'+
+            '<li>Canvas accessibility: https://www.instructure.com/canvas/accessibility</li>'+
+            '<li>LoboRESPECT, Women’s Resource, LGBTQ RC: confidential support resources</li>'+
+            '<li>Title IX reporting requirements apply to instructors; see policy links in syllabus</li>'+
+          '</ul>'+
+          quickCheck("q8", [
+            "Using AI or a friend’s work without documentation is academic dishonesty",
+            "You only need to cite sources on exams"
+          ], 0)
+      },
+      {
+        title: "Schedule Highlights",
+        html:
+          '<h3>Early Weeks</h3>'+
+          '<ul>'+
+            '<li>Week 1: Getting Started Module; Discussion 1</li>'+
+            '<li>Week 2: Ch.1 & Ch.2; SmartBook & Quiz 1 due</li>'+
+            '<li>Week 3–4: Chemistry → Cells; Quiz 2/3; SmartBook deadlines; Exam 1 covers Ch 1,2,3</li>'+
+          '</ul>'+
+          '<h3>Mid–Late Semester</h3>'+
+          '<ul>'+
+            '<li>Metabolism, Respiration, DNA structure/function, Replication, Mitosis/Meiosis</li>'+
+            '<li>Inheritance, DNA Tech, Evolution, Immune System, Tissues/Organs</li>'+
+            '<li>Exams 2–4 as scheduled; Final Exam in Week 17</li>'+
+          '</ul>'+
+          quickCheck("q9", [
+            "Exam 1 covers Chapters 1, 2, and 3",
+            "Exam 1 covers Chapters 7, 8, and 9"
+          ], 0)
+      }
+    ];
+
+    // Quiz
+    const QUIZ = [
+      { q:"Where and when does BIOL1140.301 meet?", choices:[
+        "Online only, asynchronous",
+        "MW 10:00–11:15, Room 306"
+      ], a:1 },
+      { q:"Which is included in the SLOs?", choices:[
+        "Homeostasis and function of organ systems",
+        "Excluding genetics topics"
+      ], a:0 },
+      { q:"Which essential skill is emphasized?", choices:[
+        "Quantitative reasoning and critical thinking",
+        "None; only memorization"
+      ], a:0 },
+      { q:"Which statement about materials is correct?", choices:[
+        "A print textbook is required in lab; Connect access is required",
+        "Only digital materials are permitted in lab"
+      ], a:0 },
+      { q:"Preferred communication channel and response time:", choices:[
+        "Canvas inbox; replies within a week",
+        "Email; ~24 hrs weekdays and 48 hrs weekends"
+      ], a:1 },
+      { q:"Attendance credit is based on:", choices:[
+        "Submitting your own notes by Wednesday 11:59 PM",
+        "Taking photos of classroom slides only"
+      ], a:0 },
+      { q:"Grading facts:", choices:[
+        "Lowest quiz and one SmartBook score are dropped; late allowed up to 7 days with 50% penalty (without approval)",
+        "No scores are dropped and no late work accepted"
+      ], a:0 },
+      { q:"Exam format:", choices:[
+        "Closed book, in-class; final is cumulative and in person",
+        "Open book, remote; final optional"
+      ], a:0 },
+      { q:"Academic honesty:", choices:[
+        "Document any outside help (AI, websites, people) used in work you submit",
+        "No need to cite anything in this course"
+      ], a:0 },
+      { q:"Schedule highlight:", choices:[
+        "Exam 1 covers Chapters 1–3",
+        "Exam 1 covers Chapters 12, 13, 23"
+      ], a:0 },
+    ];
+
+    // State
+    const state = {
+      page: 0,
+      answers: {},
+      quiz: Array(QUIZ.length).fill(null)
+    };
+
+    // DOM
+    const welcome = document.getElementById('welcome');
+    const tutorial = document.getElementById('tutorial');
+    const quizScreen = document.getElementById('quizScreen');
+
+    const startBtn = document.getElementById('start');
+    const resumeBtn = document.getElementById('resume');
+    const backHome = document.getElementById('backHome');
+    const goFirst = document.getElementById('goFirst');
+
+    const menu = document.getElementById('menu');
+    const slides = document.getElementById('slides');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const pageInfo = document.getElementById('pageInfo');
+
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+
+    const quizEl = document.getElementById('quiz');
+    const submitQuiz = document.getElementById('submitQuiz');
+    const retryQuiz = document.getElementById('retryQuiz');
+    const quizScore = document.getElementById('quizScore');
+    const quizMsg = document.getElementById('quizMsg');
+    const reviewBtn = document.getElementById('review');
+
+    // Screens
+    function show(screen){
+      [welcome, tutorial, quizScreen].forEach(s=>s.classList.remove('active'));
+      screen.classList.add('active');
+      window.scrollTo(0,0);
+    }
+
+    // Build UI
+    function buildMenu(){
+      menu.innerHTML = '';
+      PAGES.forEach((p, i)=>{
+        const b = document.createElement('button');
+        b.textContent = (i+1)+'. '+p.title;
+        b.addEventListener('click', ()=> go(i));
+        menu.appendChild(b);
+      });
+    }
+    function buildSlides(){
+      slides.innerHTML = '';
+      PAGES.forEach((p, i)=>{
+        const d = document.createElement('div');
+        d.className = 'slide';
+        d.setAttribute('data-index', String(i));
+        d.innerHTML = p.html;
+        slides.appendChild(d);
+      });
+      wireQuickChecks();
+      updateActive();
+    }
+    function wireQuickChecks(){
+      const inputs = slides.querySelectorAll('input[type="radio"]');
+      inputs.forEach(inp=>{
+        inp.addEventListener('change', ()=>{
+          const name = inp.name;
+          const value = Number(inp.value);
+          state.answers[name] = value;
+          const fb = slides.querySelector('.feedback[data-for="'+name+'"]');
+          if(fb){
+            fb.style.display = 'block';
+            const correct = QUICKKEY[name];
+            if(value === correct){
+              fb.textContent = 'Correct! ✔';
+              fb.className = 'feedback ok';
+              setTimeout(()=>{
+                if(state.page < PAGES.length - 1){ go(state.page+1); }
+                else { show(quizScreen); }
+                save();
+                updateProgress();
+              }, 450);
+            } else {
+              fb.textContent = 'Try again.';
+              fb.className = 'feedback no';
+            }
+          }
+          updateProgress();
+          save();
+        });
+      });
+    }
+
+    function go(i){
+      state.page = Math.max(0, Math.min(PAGES.length-1, i));
+      updateActive();
+      save();
+    }
+
+    function updateActive(){
+      Array.from(slides.children).forEach((el, idx)=>{
+        el.classList.toggle('active', idx === state.page);
+      });
+      Array.from(menu.children).forEach((b, idx)=>{
+        b.classList.toggle('active', idx === state.page);
+      });
+      prev.disabled = state.page === 0;
+      pageInfo.textContent = 'Page '+(state.page+1)+' of '+PAGES.length;
+      updateProgress();
+      resumeBtn.style.display = (state.page>0 || Object.keys(state.answers).length>0) ? 'inline-flex' : 'none';
+    }
+
+    function updateProgress(){
+      let total = 0, correct = 0;
+      Object.keys(QUICKKEY).forEach(k=>{
+        total += 1;
+        if(state.answers[k] === QUICKKEY[k]) correct += 1;
+      });
+      const pct = total ? Math.round(100 * correct / total) : 0;
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+    }
+
+    // Build Quiz
+    function buildQuiz(){
+      quizEl.innerHTML = '';
+      QUIZ.forEach((q, i)=>{
+        const box = document.createElement('div');
+        box.className = 'q';
+        const h = document.createElement('h4');
+        h.textContent = (i+1)+') '+q.q;
+        box.appendChild(h);
+
+        const choices = document.createElement('div');
+        choices.className = 'choices';
+        q.choices.forEach((c, ci)=>{
+          const label = document.createElement('label');
+          label.className = 'choice';
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = 'quiz-'+i;
+          input.value = String(ci);
+          if(state.quiz[i] === ci) input.checked = true;
+          input.addEventListener('change', ()=>{
+            state.quiz[i] = ci;
+            save();
+          });
+          const span = document.createElement('span');
+          span.textContent = c;
+          label.appendChild(input);
+          label.appendChild(span);
+          choices.appendChild(label);
+        });
+        box.appendChild(choices);
+        quizEl.appendChild(box);
+      });
+    }
+
+    // Nav
+    document.getElementById('next').addEventListener('click', ()=>{
+      if(state.page >= PAGES.length - 1){
+        show(quizScreen);
+      } else {
+        go(state.page+1);
+      }
+    });
+    prev.addEventListener('click', ()=> go(state.page-1));
+    document.addEventListener('keydown', (e)=>{
+      if(!tutorial.classList.contains('active')) return;
+      if(e.key === 'ArrowRight'){
+        if(state.page >= PAGES.length - 1){ show(quizScreen); }
+        else { go(state.page+1); }
+      }
+      if(e.key === 'ArrowLeft'){ go(state.page-1); }
+    });
+
+    // Screen buttons
+    startBtn.addEventListener('click', ()=>{
+      show(tutorial);
+      buildMenu();
+      buildSlides();
+      go(0);
+    });
+    resumeBtn.addEventListener('click', ()=>{
+      show(tutorial);
+      buildMenu();
+      buildSlides();
+      updateActive();
+    });
+    backHome.addEventListener('click', ()=> show(welcome));
+    goFirst.addEventListener('click', ()=>{
+      show(tutorial);
+      go(0);
+    });
+    reviewBtn.addEventListener('click', ()=>{
+      show(tutorial);
+    });
+
+    // Quiz actions
+    submitQuiz.addEventListener('click', ()=>{
+      let correct = 0, answered = 0;
+      QUIZ.forEach((q, i)=>{
+        if(state.quiz[i] !== null) answered++;
+        if(state.quiz[i] === q.a) correct++;
+      });
+      const pct = Math.round(100 * correct / QUIZ.length);
+      quizScore.textContent = 'Score: '+correct+'/'+QUIZ.length+' ('+pct+'%)';
+      quizScore.style.display = 'inline-flex';
+      retryQuiz.style.display = 'inline-flex';
+      quizMsg.style.display = 'block';
+      if(answered < QUIZ.length){
+        quizMsg.className = 'callout warn';
+        quizMsg.textContent = 'You answered '+answered+'/'+QUIZ.length+'. You can submit again after finishing all questions.';
+      } else {
+        quizMsg.className = 'callout';
+        quizMsg.textContent = pct >= 80 ? 'Great job! You are syllabus‑ready. 🎉' : 'Keep going—review pages and try again.';
+      }
+      save();
+    });
+
+    retryQuiz.addEventListener('click', ()=>{
+      if(!confirm('Clear your answers and retake the quiz?')) return;
+      state.quiz = Array(QUIZ.length).fill(null);
+      save();
+      buildQuiz();
+      quizScore.style.display = 'none';
+      retryQuiz.style.display = 'none';
+      quizMsg.style.display = 'none';
+      window.scrollTo(0,0);
+    });
+
+    // Persistence
+    function save(){
+      try{ localStorage.setItem('biol1140_syllabus_tutorial_v1', JSON.stringify(state)); }catch(e){}
+    }
+    function load(){
+      try{
+        const raw = localStorage.getItem('biol1140_syllabus_tutorial_v1');
+        if(!raw) return;
+        const s = JSON.parse(raw);
+        if(!s) return;
+        state.page = typeof s.page === 'number' ? s.page : 0;
+        state.answers = s.answers || {};
+        state.quiz = Array.isArray(s.quiz) ? s.quiz : Array(QUIZ.length).fill(null);
+      }catch(e){}
+    }
+
+    // Init
+    (function init(){
+      load();
+      buildMenu();
+      buildSlides();
+      buildQuiz();
+      updateActive();
+      if(state.page>0 || Object.keys(state.answers).length>0) {
+        document.getElementById('resume').style.display = 'inline-flex';
+      }
+    })();
+  </script>
+
+
+</body></html>
